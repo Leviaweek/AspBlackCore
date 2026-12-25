@@ -4,18 +4,18 @@ A lightweight web framework built from scratch in **C# (.NET 9)** to explore and
 
 ## Key Features
 
-- **Custom HTTP Server over TCP ()** — Raw TCP socket listener (), custom HTTP request parsing, content-type handler dispatch, and validation exceptions (, , ).
-- **Custom Dependency Injection Container ( & )** — Supports , , and  service lifetimes (, , ), plus attribute-based auto-registration (, , , ).
-- **Middleware Pipeline ()** — Composable  pipeline (, , ).
-- **Dual Routing Styles** — Supports both **Minimal API** (, ) and **Controller-based** (, , ) routing.
+- **Custom HTTP Server over TCP (`WebServer`)** — Raw TCP socket listener (`BlackWebServer`), custom HTTP request parsing, content-type handler dispatch, and validation exceptions (`BadContentLengthException`, `BodyTooLargeException`, `ParseRequestException`).
+- **Custom Dependency Injection Container (`BlackDependencyInjection` & `DIAutoRegistration`)** — Supports `Singleton`, `Scoped`, and `Transient` service lifetimes (`RootBlackServiceProvider`, `ScopedBlackServiceProvider`, `BlackServiceScope`), plus attribute-based auto-registration (`[SingletonService]`, `[ScopedService]`, `[TransientService]`, `[FactoryMethod]`).
+- **Middleware Pipeline (`AspBlackCore`)** — Composable `RequestDelegate` pipeline (`MiddlewarePipelineBuilder`, `HttpContext`, `HttpResponseBuilder`).
+- **Dual Routing Styles** — Supports both **Minimal API** (`MinimalApiMiddleware`, `MinimalApiDispatcher`) and **Controller-based** (`ControllerMiddleware`, `ControllerDispatcher`, `ControllerBase`) routing.
 
 ## Solution Structure
 
--  — Raw TCP HTTP server, request parser, and stream helpers
--  — Custom DI container with root and scoped providers
--  — Attribute-driven service discovery and registration
--  — Application builder, middleware pipeline, dispatchers, and HTTP results
--  — Sample executable demonstrating framework configuration and endpoints
+- `WebServer/` — Raw TCP HTTP server, request parser, and stream helpers
+- `BlackDependencyInjection/` — Custom DI container with root and scoped providers
+- `DIAutoRegistration/` — Attribute-driven service discovery and registration
+- `AspBlackCore/` — Application builder, middleware pipeline, dispatchers, and HTTP results
+- `Test/` — Sample executable demonstrating framework configuration and endpoints
 
 ## Tech Stack
 
